@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Kuis Informatika Kelas X · 66 Soal</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Crect x='14' y='14' width='36' height='36' rx='8' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='24' font-weight='900' text-anchor='middle' fill='%23ffffff'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='30' font-weight='900' text-anchor='middle' fill='%23ffffff'%3EQ%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f4f5;--panel:#ffffff;--ink:#18181b;--muted:#6b6b74;
+  --glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.95);
+  --line:rgba(24,24,27,.10);--solid:#18181b;--shadow:0 12px 40px rgba(24,24,27,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.5;
+  background:var(--bg);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+body.kabur{filter:blur(26px);transition:filter .15s}
+img{-webkit-user-drag:none}
+@media print{html,body{display:none !important}}
+.hidden{display:none !important}
+.wrap{max-width:1140px;margin:0 auto;padding:28px 18px 56px}
+header{margin:0 0 22px}
+header h1{margin:0;font-size:clamp(1.4rem,3.2vw,1.9rem);font-weight:800;letter-spacing:-.02em}
+header p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.glass{
+  background:var(--glass);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.14);
+  backdrop-filter:blur(18px) saturate(0);-webkit-backdrop-filter:blur(18px) saturate(0);
+  animation:up .4s ease both
+}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.btn{
+  appearance:none;border:1px solid var(--line);background:var(--solid);color:var(--bg);font:inherit;font-weight:700;
+  padding:12px 20px;border-radius:14px;cursor:pointer;min-height:46px;transition:transform .15s,opacity .2s,background .2s
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.35;cursor:default;transform:none}
+.btn.ghost{background:var(--glass2);color:var(--ink)}
+.btn.wide{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 18px}
+.chip{border:1px solid var(--line);background:var(--glass2);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--muted)}
+.start{max-width:560px;margin:40px auto;padding:36px 28px;text-align:center}
+.start h2{margin:0 0 8px;font-size:1.3rem}
+.start p{margin:0 0 18px;color:var(--muted)}
+
+/* Kuis */
+.layout{display:grid;gap:18px}
+@media (min-width:900px){.layout{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+.qcard{padding:28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);background:var(--glass2);padding:5px 12px;border-radius:999px}
+.muted{color:var(--muted);font-size:.88rem}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:16px 0 22px}
+.bar i{display:block;height:100%;width:0;background:var(--solid);border-radius:9px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.qtext{font-size:clamp(1.02rem,2.2vw,1.18rem);font-weight:600;white-space:pre-wrap;margin:0 0 18px;line-height:1.6}
+.pic{display:block;width:100%;max-height:380px;object-fit:contain;border-radius:16px;background:#fff;border:1px solid var(--line);margin:0 0 20px;cursor:zoom-in}
+.opts{display:grid;gap:10px}
+.opt{
+  appearance:none;display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;font:inherit;color:var(--ink);
+  background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-height:58px;
+  transition:background .2s,border-color .2s,transform .15s
+}
+.opt:hover{background:var(--glass2);transform:translateX(2px)}
+.opt:active{transform:scale(.99)}
+.opt .k{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:1px solid var(--line);transition:all .2s}
+.opt .t{font-size:.98rem;line-height:1.45}
+.opt.on{background:var(--glass2);border-color:var(--solid);box-shadow:inset 0 0 0 1px var(--solid)}
+.opt.on .k{background:var(--solid);color:var(--bg);border-color:var(--solid)}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.foot .btn{flex:1}
+@media (min-width:900px){.foot .btn{flex:0 0 auto;min-width:170px}}
+
+.panel{padding:22px}
+@media (min-width:900px){.panel{position:sticky;top:18px}}
+.panel h3{margin:0 0 4px;font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px;margin:14px 0 0}
+.grid button{
+  aspect-ratio:1;min-width:0;padding:0;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+  color:var(--muted);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;transition:transform .15s,background .2s
+}
+.grid button:hover{transform:translateY(-1px);color:var(--ink)}
+.grid button.done{background:var(--solid);color:var(--bg);border-color:var(--solid)}
+.grid button.cur{outline:2px solid var(--ink);outline-offset:2px}
+.legend{display:flex;gap:14px;margin-top:14px;font-size:.8rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;border:1px solid var(--line);display:inline-block}
+.legend .a{background:var(--solid);border-color:var(--solid)}
+.panel .btn{width:100%;margin-top:18px}
+
+/* Modal & lightbox */
+.modal,.lb{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:18px;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{max-width:400px;width:100%;padding:24px;background:var(--glass2);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.sheet h3{margin:0 0 6px;font-size:1.1rem}
+.sheet p{margin:0 0 18px;color:var(--muted)}
+.sheet .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lb{cursor:zoom-out}
+.lb img{max-width:100%;max-height:92vh;border-radius:14px;background:#fff}
+
+/* Hasil */
+.result{max-width:560px;margin:24px auto;padding:34px 26px;text-align:center}
+.ring{--p:0;width:200px;height:200px;margin:8px auto 4px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:conic-gradient(var(--solid) calc(var(--p) * 1%),var(--line) 0)}
+.ring::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--panel)}
+.ring span{position:relative;font-size:3.8rem;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.ring small{position:absolute;bottom:44px;font-size:.8rem;color:var(--muted);font-weight:700;letter-spacing:.1em}
+.verdict{display:inline-block;margin:10px 0 6px;padding:8px 18px;border-radius:999px;font-weight:800;font-size:.95rem;border:1px solid var(--ink);color:var(--ink);background:var(--glass2)}
+.pesan{color:var(--ink);margin:12px 0 0;font-size:1.08rem;font-weight:700;line-height:1.5}
+.gif{display:block;width:230px;max-width:72%;margin:20px auto 0;border-radius:18px;border:1px solid var(--line)}
+.result .btn{margin-top:22px;width:100%}
+.pop{animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+#cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+
+@media (max-width:520px){
+  .qcard{padding:20px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px}
+  .ring{width:170px;height:170px}
+  .ring span{font-size:3.2rem}
+  .opt{padding:12px 13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Kuis Informatika Kelas X</h1>
+    <p>66 soal pilihan ganda · urutan soal dan pilihan jawaban diacak setiap kali mulai</p>
+  </header>
+
+  <section id="mulai" class="glass start">
+    <div class="chips">
+      <span class="chip">66 soal</span>
+      <span class="chip">4–5 pilihan jawaban</span>
+      <span class="chip">Nilai 1–100</span>
+    </div>
+    <h2>Siap mengerjakan?</h2>
+    <p>Pilih satu jawaban per soal. Kamu bisa kembali dan mengubah jawaban sebelum menyelesaikan kuis. Nilai muncul di akhir.</p>
+    <button class="btn wide" id="btnMulai">Mulai Kuis</button>
+  </section>
+
+  <section id="kuis" class="layout hidden">
+    <article class="glass qcard" id="kartu">
+      <div class="top">
+        <span class="badge" id="qno"></span>
+        <span class="muted" id="terjawab"></span>
+      </div>
+      <div class="bar"><i id="pb"></i></div>
+      <div class="qtext" id="qtext"></div>
+      <img class="pic hidden" id="pic" alt="Gambar soal">
+      <div class="opts" id="opts"></div>
+      <div class="foot">
+        <button class="btn ghost" id="bPrev">← Sebelumnya</button>
+        <button class="btn" id="bNext">Berikutnya →</button>
+      </div>
+    </article>
+
+    <aside class="glass panel">
+      <h3>Nomor soal</h3>
+      <div class="muted">Ketuk nomor untuk berpindah soal.</div>
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <span><i class="a"></i>Terjawab</span>
+        <span><i></i>Belum</span>
+      </div>
+      <button class="btn ghost" id="btnSelesai">Selesaikan Kuis</button>
+    </aside>
+  </section>
+
+  <section id="hasil" class="glass result hidden">
+    <p class="muted" style="margin:0">Nilai kamu</p>
+    <div class="ring" id="ring"><span id="nilai">0</span></div>
+    <p class="pesan" id="pesan"></p>
+    <img class="gif" src="gambar-akhir.gif" alt="Reaksi akhir kuis">
+    <button class="btn" id="btnUlang">Mulai Lagi</button>
+  </section>
+</div>
+<canvas id="cv"></canvas>
+
+<script>
+const DATA = [{"q": "Perangkat lunak yang berpura-pura menjadi aplikasi berguna tetapi diam-diam membuka celah di komputer disebut...", "correct": "Trojan", "wrong": ["Cookie", "Firewall", "Antivirus"], "img": ""}, {"q": "Malware yang dapat menyebar sendiri lewat jaringan tanpa perlu menempel pada file lain adalah...", "correct": "Worm", "wrong": ["Virus", "Adware", "Ransomware"], "img": ""}, {"q": "File dikunci dan muncul permintaan tebusan. Malware ini adalah...", "correct": "Ransomware", "wrong": ["Keylogger", "Worm", "Trojan"], "img": ""}, {"q": "Malware yang merekam setiap ketikan, termasuk kata sandi, disebut...", "correct": "Keylogger", "wrong": ["Rootkit", "Spam", "Adware"], "img": ""}, {"q": "Tanda paling umum bahwa perangkat mungkin terinfeksi malware adalah...", "correct": "Perangkat melambat tanpa sebab yang jelas", "wrong": ["Ikon aplikasi tersusun rapi", "Ponsel terisi daya penuh", "Layar tetap mati saat diisi daya"], "img": ""}, {"q": "Informasi yang boleh diketahui siapa saja, seperti nama sekolah, termasuk jenis data...", "correct": "Publik", "wrong": ["Pribadi sensitif", "Privat", "Rahasia negara"], "img": ""}, {"q": "Kata sandi akun email termasuk jenis data...", "correct": "Privat", "wrong": ["Berita", "Statistik", "Publik"], "img": ""}, {"q": "Apa kepanjangan dari CPU?", "correct": "Central Processing Unit", "wrong": ["Central Program Utility", "Computer Personal Unit", "Central Processor Utility"], "img": ""}, {"q": "Apa tugas utama CPU dalam komputer?", "correct": "Memproses data dan menjalankan instruksi", "wrong": ["Menyimpan data secara permanen", "Menyambungkan ke internet", "Menampilkan gambar ke layar"], "img": ""}, {"q": "Pada model Von Neumann, program dan data disimpan di tempat yang sama, yaitu...", "correct": "Memori", "wrong": ["Printer", "Mouse", "Speaker"], "img": ""}, {"q": "Urutan tahapan dasar cara kerja CPU adalah...", "correct": "Input - Proses - Output", "wrong": ["Output - Proses - Input", "Proses - Input - Output", "Input - Output - Proses"], "img": ""}, {"q": "Tahap ketika CPU mengambil instruksi dari memori disebut...", "correct": "Fetch", "wrong": ["Decode", "Store", "Execute"], "img": ""}, {"q": "Tahap ketika CPU membaca dan memahami instruksi disebut...", "correct": "Decode", "wrong": ["Store", "Fetch", "Execute"], "img": ""}, {"q": "Tahap ketika CPU benar-benar menjalankan instruksi disebut...", "correct": "Execute", "wrong": ["Decode", "Store", "Fetch"], "img": ""}, {"q": "Apa yang dimaksud dengan sorting?", "correct": "Mengurutkan data", "wrong": ["Menggandakan data", "Menyimpan data", "Menghapus data"], "img": ""}, {"q": "Stack bekerja menggunakan prinsip...", "correct": "LIFO", "wrong": ["Random", "FILO dan FIFO", "FIFO"], "img": ""}, {"q": "Queue bekerja menggunakan prinsip...", "correct": "FIFO", "wrong": ["Random", "LILO", "LIFO"], "img": ""}, {"q": "Operasi untuk memasukkan data ke dalam Stack disebut...", "correct": "Push", "wrong": ["Pop", "Dequeue", "Queue"], "img": ""}, {"q": "Operasi untuk memasukkan data ke dalam Queue disebut...", "correct": "Enqueue", "wrong": ["Dequeue", "Push", "Pop"], "img": ""}, {"q": "Contoh Stack dalam kehidupan sehari-hari adalah...", "correct": "Tumpukan piring", "wrong": ["Antrean kasir", "Antrean ATM", "Antrean bus"], "img": ""}, {"q": "Dalam sebuah antrean terdapat Andi, Budi, Caca, dan Deni. Siapa yang dilayani pertama?", "correct": "Andi", "wrong": ["Budi", "Caca", "Deni"], "img": ""}, {"q": "Web scraping adalah teknik untuk...", "correct": "Mengambil data dari halaman website secara otomatis menggunakan program", "wrong": ["Menghapus data dari database", "Membuat desain tampilan website", "Mengirim email otomatis"], "img": ""}, {"q": "Library Python untuk mengirim permintaan (request) ke halaman web adalah...", "correct": "requests", "wrong": ["matplotlib", "numpy", "pandas"], "img": ""}, {"q": "Status code 200 pada hasil request menandakan bahwa...", "correct": "Permintaan berhasil dan server merespons dengan baik", "wrong": ["Koneksi internet terputus", "Server mengalami error", "Halaman tidak ditemukan"], "img": ""}, {"q": "File yang berisi aturan tentang bagian halaman mana yang boleh atau tidak boleh diambil datanya adalah...", "correct": "robots.txt", "wrong": ["readme.md", "config.json", "index.html"], "img": ""}, {"q": "Data yang muncul lebih dari satu kali pada suatu tabel disebut...", "correct": "Duplikat", "wrong": ["Outlier", "Parsing", "Missing value"], "img": ""}, {"q": "Data tercatat 'umur: 250 tahun' merupakan contoh masalah...", "correct": "Data tidak wajar (outlier/invalid)", "wrong": ["Format tidak konsisten", "Data duplikat", "Data hilang"], "img": ""}, {"q": "Validasi data adalah proses...", "correct": "Memeriksa apakah data sudah benar, lengkap, dan masuk akal", "wrong": ["Mengirim data ke media sosial", "Menghapus seluruh data yang telah dikumpulkan", "Mengubah data menjadi gambar"], "img": ""}, {"q": "Perangkat yang memasukkan data atau perintah ke dalam komputer disebut perangkat...", "correct": "Input", "wrong": ["Penyimpanan", "Output", "Proses"], "img": ""}, {"q": "Printer termasuk perangkat...", "correct": "Output", "wrong": ["Input", "Storage", "Proses"], "img": ""}, {"q": "Prosesor (CPU) berperan sebagai...", "correct": "Otak komputer yang memproses data", "wrong": ["Alat menampilkan suara", "Alat penyimpan data jangka panjang", "Alat memasukkan gambar"], "img": ""}, {"q": "RAM (Random Access Memory) berfungsi sebagai...", "correct": "Penyimpanan sementara saat komputer bekerja", "wrong": ["Alat memasukkan data dari luar", "Penyimpanan data permanen jangka panjang", "Alat menampilkan gambar"], "img": ""}, {"q": "SSD dibandingkan HDD umumnya memiliki keunggulan...", "correct": "Kecepatan akses data lebih tinggi", "wrong": ["Tidak bisa menyimpan data", "Harga selalu lebih murah", "Hanya berfungsi sebagai alat input"], "img": ""}, {"q": "Perangkat yang mengeluarkan suara hasil pengolahan komputer, seperti speaker, termasuk perangkat...", "correct": "Output, mengeluarkan suara", "wrong": ["Proses, mengolah suara", "Storage, menyimpan suara", "Input, menangkap suara"], "img": ""}, {"q": "Perangkat penyimpanan yang mudah dibawa dan dicolokkan melalui port USB termasuk perangkat...", "correct": "Storage (penyimpanan eksternal)", "wrong": ["Output", "Proses", "Input"], "img": ""}, {"q": "Berpikir lateral adalah cara berpikir yang…", "correct": "mencari solusi dengan sudut pandang baru dan tidak biasa untuk memecahkan masalah", "wrong": ["mengikuti langkah logis secara berurutan dan tidak boleh melompat", "hanya menggunakan data dan angka untuk mengambil keputusan", "menolak semua ide yang berbeda dari kebiasaan", "mengandalkan satu cara yang sudah terbukti berhasil"], "img": ""}, {"q": "Kantin sekolah menghasilkan banyak sampah botol plastik. Alih-alih melarang botol plastik, seorang siswa mengusulkan botol bekas bisa ditukar dengan poin yang dapat dipakai untuk membeli jajanan. Pendekatan yang digunakan siswa tersebut adalah…", "correct": "berpikir lateral, karena menawarkan sudut pandang baru terhadap masalah", "wrong": ["berpikir vertikal, karena mengikuti aturan yang sudah ada", "berpikir linear, karena solusinya berupa larangan", "berpikir pasif, karena tidak mengubah apa pun", "berpikir otomatis, karena tidak melibatkan ide"], "img": ""}, {"q": "Perbedaan utama berpikir vertikal dan berpikir lateral adalah…", "correct": "berpikir vertikal bergerak selangkah demi selangkah secara logis, sedangkan berpikir lateral menjelajahi berbagai kemungkinan dan sudut pandang", "wrong": ["berpikir vertikal selalu menghasilkan ide kreatif, berpikir lateral tidak", "berpikir lateral hanya dipakai dalam pelajaran seni", "berpikir vertikal tidak memerlukan logika", "berpikir lateral hanya boleh dilakukan secara berkelompok"], "img": ""}, {"q": "Mengaktifkan autentikasi dua faktor dan menggunakan kata sandi yang kuat pada akun media sosial termasuk dalam pilar literasi digital…", "correct": "kemampuan digital (digital skills) / keamanan digital (digital safety)", "wrong": ["budaya digital (digital culture)", "etika digital (digital ethics)", "ekonomi digital", "industri digital"], "img": ""}, {"q": "Kamu menerima pesan berantai di grup WhatsApp: \"SEBARKAN SEBELUM DIHAPUS! Air kemasan tertentu berbahaya!\" tanpa menyebut sumber. Tindakan paling tepat adalah…", "correct": "memeriksa kebenarannya melalui sumber resmi atau situs cek fakta sebelum membagikan", "wrong": ["langsung meneruskan agar teman-teman waspada", "mengabaikan dan tidak peduli", "membalas dengan pesan yang lebih provokatif", "meminta teman lain memutuskan apakah pesan itu benar"], "img": ""}, {"q": "Semua data yang tertinggal akibat aktivitas seseorang di internet, seperti unggahan, komentar, dan riwayat pencarian, disebut…", "correct": "jejak digital", "wrong": ["enkripsi data", "cache peramban", "firewall", "domain"], "img": ""}, {"q": "Ciri serangan phishing adalah…", "correct": "mengirim pesan atau tautan palsu yang menyamar sebagai pihak tepercaya untuk mencuri data pribadi", "wrong": ["memperlambat jaringan internet secara sengaja", "menghapus semua berkas di komputer korban secara otomatis", "memperbarui perangkat lunak tanpa izin pengguna", "menyimpan data cadangan di cloud"], "img": ""}, {"q": "Fungsi utama PivotTable pada Microsoft Excel adalah…", "correct": "meringkas, mengelompokkan, dan menganalisis data dalam jumlah besar dengan cepat", "wrong": ["membuat animasi pada lembar kerja", "mengubah format huruf pada seluruh sel", "mengunci sel agar tidak bisa diedit", "menggabungkan beberapa file Excel menjadi satu dokumen Word"], "img": ""}, {"q": "Langkah untuk membuat PivotTable setelah menyorot tabel data adalah…", "correct": "Insert → PivotTable", "wrong": ["Home → Format → PivotTable", "Review → Protect → PivotTable", "View → Freeze Panes → PivotTable", "Page Layout → Margins → PivotTable"], "img": ""}, {"q": "Sebuah tabel berisi kolom Kelas, Mata Pelajaran, dan Nilai. Kamu ingin menampilkan rata-rata nilai setiap kelas. Pengaturan field yang benar adalah…", "correct": "Kelas di Rows, Nilai di Values dengan fungsi Average", "wrong": ["Nilai di Rows, Kelas di Filters, fungsi Sum", "Kelas di Values, Nilai di Columns, fungsi Count", "Mata Pelajaran di Values, Kelas di Filters, fungsi Max", "Nilai di Filters, Kelas di Values, fungsi Min"], "img": ""}, {"q": "Setelah PivotTable dibuat, ada data baru yang diubah pada tabel sumber. Agar PivotTable menampilkan data terbaru, yang harus dilakukan adalah…", "correct": "mengklik kanan PivotTable lalu memilih Refresh", "wrong": ["menghapus PivotTable lalu menutup Excel", "mengganti nama sheet PivotTable", "mengubah warna PivotTable", "menyalin PivotTable ke sheet baru"], "img": ""}, {"q": "Sebelum membuat aplikasi kasir kantin, Dimas membagi pekerjaannya menjadi bagian kecil: membuat menu, menghitung total harga, menghitung kembalian, dan mencetak struk. Konsep berpikir komputasional yang Dimas gunakan adalah ...", "correct": "dekomposisi", "wrong": ["abstraksi", "pengenalan pola", "algoritma", "debugging"], "img": ""}, {"q": "Panitia pentas seni hanya mencatat tanggal, tempat, dan jumlah penampil, serta mengabaikan warna seragam panitia karena tidak memengaruhi jadwal. Kegiatan mengabaikan detail yang tidak penting ini disebut ...", "correct": "abstraksi", "wrong": ["dekomposisi", "algoritma", "pengenalan pola", "evaluasi"], "img": ""}, {"q": "Perhatikan pola bilangan berikut: 3, 7, 11, 15, ... Suku ke-10 dari pola tersebut adalah ...", "correct": "39", "wrong": ["35", "40", "43", "47"], "img": ""}, {"q": "Sebuah daftar berisi 32 nama siswa yang sudah urut abjad. Untuk mencari satu nama, kamu selalu membuka bagian tengah, lalu membuang separuh daftar yang tidak mungkin berisi nama itu. Setelah berapa kali pembagian, daftar tinggal tersisa 1 nama?", "correct": "5 kali", "wrong": ["4 kali", "8 kali", "16 kali", "32 kali"], "img": ""}, {"q": "Langkah-langkah yang tersusun logis, berurutan, dan jelas untuk menyelesaikan suatu masalah disebut ...", "correct": "algoritma", "wrong": ["program", "flowchart", "variabel", "sintaks"], "img": ""}, {"q": "Simbol flowchart berbentuk belah ketupat digunakan untuk ...", "correct": "mengambil keputusan (percabangan)", "wrong": ["memulai dan mengakhiri program", "memasukkan data", "melakukan proses perhitungan", "menghubungkan antarhalaman"], "img": ""}, {"q": "Simbol flowchart berbentuk jajaran genjang digunakan untuk ...", "correct": "input atau output data", "wrong": ["keputusan", "proses", "terminal (mulai/selesai)", "arah aliran"], "img": ""}, {"q": "Perhatikan pseudocode berikut!\na ← 5\nb ← 3\na ← a + b\nb ← a - b\na ← a - b\nNilai a dan b setelah semua langkah dijalankan adalah ...", "correct": "a = 3, b = 5", "wrong": ["a = 5, b = 3", "a = 8, b = 5", "a = 8, b = 3", "a = 5, b = 8"], "img": ""}, {"q": "Tipe data yang paling tepat untuk menyimpan status \"sudah lulus atau belum\" (benar/salah) adalah ...", "correct": "boolean", "wrong": ["integer", "float", "string", "list"], "img": ""}, {"q": "Sebuah robot menjalankan perintah: \"ulangi 4 kali: maju 10 langkah, lalu belok kanan 90°\". Bentuk lintasan yang dihasilkan robot adalah ...", "correct": "persegi", "wrong": ["segitiga", "garis lurus", "lingkaran", "segi lima"], "img": ""}, {"q": "Perhatikan kode Python berikut!\nprint(7 // 2, 7 % 2)\nKeluaran program tersebut adalah ...", "correct": "3 1", "wrong": ["3.5 1", "3 2", "1 3", "3.5 0.5"], "img": ""}, {"q": "Perhatikan kode Python berikut!\nnilai = 78\nif nilai >= 80:\n    print(\"A\")\nelif nilai >= 70:\n    print(\"B\")\nelse:\n    print(\"C\")\nKeluaran program tersebut adalah ...", "correct": "B", "wrong": ["A", "C", "A dan B", "tidak ada keluaran"], "img": ""}, {"q": "Perhatikan kode Python berikut!\nfor i in range(1, 10, 3):\n    print(i, end=\" \")\nKeluaran program tersebut adalah ...", "correct": "1 4 7", "wrong": ["1 2 3", "1 4 7 10", "3 6 9", "1 3 5 7 9"], "img": ""}, {"q": "Kode print(\"Nilai: \" + 90) menghasilkan error. Perbaikan yang tepat adalah ...", "correct": "print(\"Nilai: \" + str(90))", "wrong": ["print(\"Nilai: \" - 90)", "print(\"Nilai: \" + \"90\" + 0)", "print(Nilai: + 90)", "print(\"Nilai: \" + int(90))"], "img": ""}, {"q": "Perhatikan kode Python berikut!\ntotal = 0\nfor i in range(1, 5):\n    total = total + i\nprint(total)\nKeluaran program tersebut adalah ...", "correct": "10", "wrong": ["4", "5", "15", "0"], "img": ""}, {"q": "Urutan warna kabel pin 1 sampai pin 8 pada standar T568B adalah ...", "correct": "putih-oranye, oranye, putih-hijau, biru, putih-biru, hijau, putih-cokelat, cokelat", "wrong": ["putih-hijau, hijau, putih-oranye, biru, putih-biru, oranye, putih-cokelat, cokelat", "oranye, putih-oranye, hijau, putih-hijau, biru, putih-biru, cokelat, putih-cokelat", "putih-oranye, oranye, putih-hijau, hijau, putih-biru, biru, putih-cokelat, cokelat", "putih-biru, biru, putih-oranye, oranye, putih-hijau, hijau, putih-cokelat, cokelat"], "img": ""}, {"q": "Jenis kabel yang tepat untuk menghubungkan komputer ke switch adalah ...", "correct": "straight-through", "wrong": ["crossover", "rollover/console", "koaksial", "serat optik multimode"], "img": ""}, {"q": "Panjang kabel kecil yang disisakan dari pangkal jaket sebelum dimasukkan ke konektor RJ-45 sebaiknya sekitar ...", "correct": "1,2–1,5 cm", "wrong": ["0,5 cm", "3–4 cm", "5 cm", "sepanjang mungkin"], "img": ""}, {"q": "Saat diuji dengan LAN tester, lampu Master 1, 2, 3, 6 menyala bersamaan dengan lampu Remote 3, 6, 1, 2, sedangkan 4, 5, 7, 8 menyala sama. Kesimpulan yang tepat adalah ...", "correct": "kabel crossover yang benar", "wrong": ["kabel rusak dan harus dibuang", "kabel straight yang benar", "konektor dipasang terbalik", "baterai LAN tester lemah"], "img": ""}, {"q": "Saat kabel straight diuji, semua lampu menyala urut kecuali lampu nomor 4 di Remote yang tidak menyala. Penyebab yang paling mungkin adalah ...", "correct": "kabel nomor 4 tidak tertembus pin karena kurang masuk atau krimp kurang kuat", "wrong": ["urutan warna kedua ujung tertukar total", "kabel yang dibuat ternyata crossover", "LAN tester tidak dinyalakan", "konektor terlalu baru"], "img": ""}];
+const TOTAL = DATA.length;
+let urutan = [], opsi = [], pilih = [], cur = 0;
+let aktif = false, pendingReset = false;
+const $ = id => document.getElementById(id);
+const huruf = 'ABCDE';
+
+function acak(a){
+  const b = a.slice();
+  for(let i = b.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+
+function mulai(){
+  urutan = acak(DATA.map((_, i) => i));
+  opsi = DATA.map(d => acak([d.correct, ...d.wrong]));
+  pilih = DATA.map(() => -1);
+  cur = 0;
+  aktif = true;
+  $('mulai').classList.add('hidden');
+  $('hasil').classList.add('hidden');
+  $('kuis').classList.remove('hidden');
+  buatGrid();
+  tampil(0);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buatGrid(){
+  const box = $('grid');
+  box.innerHTML = '';
+  for(let n = 0; n < TOTAL; n++){
+    const b = document.createElement('button');
+    b.textContent = n + 1;
+    b.setAttribute('aria-label', 'Soal ' + (n + 1));
+    b.onclick = () => tampil(n);
+    box.appendChild(b);
+  }
+}
+
+function tampil(n){
+  cur = n;
+  const idx = urutan[n], d = DATA[idx];
+  const sudah = pilih.filter(p => p >= 0).length;
+
+  $('qno').textContent = 'Soal ' + (n + 1) + ' / ' + TOTAL;
+  $('terjawab').textContent = sudah + ' dari ' + TOTAL + ' terjawab';
+  $('pb').style.width = (sudah / TOTAL * 100) + '%';
+  $('qtext').textContent = d.q;
+
+  const pic = $('pic');
+  if(d.img){
+    pic.src = encodeURI(d.img);
+    pic.classList.remove('hidden');
+    pic.onclick = () => lightbox(pic.src);
+  } else {
+    pic.classList.add('hidden');
+    pic.removeAttribute('src');
+    pic.onclick = null;
+  }
+
+  const box = $('opts');
+  box.innerHTML = '';
+  opsi[idx].forEach((t, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt' + (pilih[idx] === i ? ' on' : '');
+    b.innerHTML = '<span class="k">' + huruf[i] + '</span><span class="t"></span>';
+    b.querySelector('.t').textContent = t;
+    b.onclick = () => { pilih[idx] = i; tampil(cur); };
+    box.appendChild(b);
+  });
+
+  $('bPrev').disabled = n === 0;
+  $('bNext').disabled = n === TOTAL - 1;
+  $('bNext').textContent = n === TOTAL - 1 ? 'Soal terakhir' : 'Berikutnya →';
+
+  [...$('grid').children].forEach((b, k) => {
+    b.classList.toggle('done', pilih[urutan[k]] >= 0);
+    b.classList.toggle('cur', k === n);
+  });
+
+  const kartu = $('kartu');
+  kartu.style.animation = 'none'; kartu.offsetHeight; kartu.style.animation = '';
+}
+
+function pindah(arah){
+  const n = cur + arah;
+  if(n < 0 || n >= TOTAL) return;
+  tampil(n);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function lightbox(src){
+  const w = document.createElement('div');
+  w.className = 'lb';
+  const im = document.createElement('img');
+  im.src = src; im.alt = 'Gambar soal';
+  w.appendChild(im);
+  w.onclick = () => w.remove();
+  document.body.appendChild(w);
+}
+
+function tanya(){
+  const kosong = pilih.filter(p => p < 0).length;
+  const w = document.createElement('div');
+  w.className = 'modal';
+  const kotak = document.createElement('div');
+  kotak.className = 'sheet';
+  kotak.innerHTML = '<h3></h3><p></p><div class="btns"><button class="btn ghost" data-a="0">Kembali</button><button class="btn" data-a="1">Selesaikan</button></div>';
+  kotak.querySelector('h3').textContent = kosong ? 'Masih ada soal kosong' : 'Selesaikan kuis?';
+  kotak.querySelector('p').textContent = kosong
+    ? kosong + ' soal belum dijawab. Nilai dihitung dari jawaban yang sudah ada.'
+    : 'Setelah diselesaikan, jawaban tidak bisa diubah lagi.';
+  w.appendChild(kotak);
+  document.body.appendChild(w);
+  kotak.querySelectorAll('button').forEach(b => b.onclick = () => {
+    const ya = b.dataset.a === '1';
+    w.remove();
+    if(ya) selesai();
+  });
+}
+
+function selesai(){
+  aktif = false;
+  let benar = 0;
+  DATA.forEach((d, i) => {
+    if(pilih[i] >= 0 && opsi[i][pilih[i]] === d.correct) benar++;
+  });
+  const nilai = Math.round(benar / TOTAL * 100);
+
+  $('kuis').classList.add('hidden');
+  const hasil = $('hasil');
+  hasil.classList.remove('hidden');
+
+  let pesan;
+  if(nilai < 75){
+    pesan = 'ada gula ada semut, udahlah gak mut';
+  } else if(nilai <= 80){
+    pesan = 'kurang apa? kurang belajar well..';
+  } else {
+    pesan = 'pertahankan, hasil dikhianati hasil usaha tak pernah dikhianati.. well';
+  }
+  $('pesan').textContent = pesan;
+
+  const angka = $('nilai');
+  const ring = $('ring');
+  let n = 0;
+  angka.textContent = '0';
+  ring.style.setProperty('--p', 0);
+  const iv = setInterval(() => {
+    n = Math.min(nilai, n + 2);
+    angka.textContent = n;
+    ring.style.setProperty('--p', n);
+    if(n >= nilai) clearInterval(iv);
+  }, 22);
+
+  hasil.classList.remove('pop'); void hasil.offsetWidth; hasil.classList.add('pop');
+  window.scrollTo({top:0,behavior:'smooth'});
+  tembak();
+}
+
+/* Konfeti dari dua sisi (kiri dan kanan bawah) */
+function tembak(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('cv');
+  const c = cv.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = window.innerWidth, H = window.innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const warna = ['#ffffff','#f4f4f5','#d4d4d8','#a1a1aa','#71717a','#52525b'];
+  const ps = [];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  function semburkan(kiri){
+    const x0 = kiri ? -10 : W + 10;
+    const y0 = H - 30;
+    for(let i = 0; i < 110; i++){
+      // kiri: menyembur ke kanan-atas; kanan: ke kiri-atas
+      const sudut = kiri ? rnd(-78, -38) : rnd(-142, -102);
+      const rad = sudut * Math.PI / 180;
+      const kec = rnd(12, 26);
+      ps.push({
+        x: x0 + rnd(-6, 6), y: y0,
+        vx: Math.cos(rad) * kec, vy: Math.sin(rad) * kec,
+        w: rnd(6, 11), h: rnd(9, 15),
+        rot: rnd(0, 6.28), vr: rnd(-.25, .25),
+        c: warna[Math.floor(Math.random() * warna.length)]
+      });
+    }
+  }
+
+  semburkan(true); semburkan(false);
+  setTimeout(() => { semburkan(true); semburkan(false); }, 380);
+
+  const mulaiMs = performance.now();
+  function frame(t){
+    c.clearRect(0, 0, W, H);
+    for(let i = ps.length - 1; i >= 0; i--){
+      const p = ps[i];
+      p.vx *= .985;
+      p.vy = p.vy * .985 + .42;
+      p.x += p.vx; p.y += p.vy;
+      p.rot += p.vr;
+      if(p.y > H + 40 || p.x < -60 || p.x > W + 60) { ps.splice(i, 1); continue; }
+      c.save();
+      c.translate(p.x, p.y);
+      c.rotate(p.rot);
+      c.fillStyle = p.c;
+      c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      c.restore();
+    }
+    if(ps.length && t - mulaiMs < 7000) requestAnimationFrame(frame);
+    else c.clearRect(0, 0, W, H);
+  }
+  requestAnimationFrame(frame);
+}
+
+$('btnMulai').onclick = mulai;
+$('btnUlang').onclick = mulai;
+$('bPrev').onclick = () => pindah(-1);
+$('bNext').onclick = () => pindah(1);
+$('btnSelesai').onclick = tanya;
+
+/* Pembatasan salin, tempel, klik kanan, dan tangkapan layar (berbasis browser) */
+['contextmenu','copy','cut','paste','dragstart','selectstart'].forEach(ev =>
+  document.addEventListener(ev, e => e.preventDefault()));
+function kosongkanClipboard(){
+  try { navigator.clipboard && navigator.clipboard.writeText(' '); } catch(_) {}
+}
+document.addEventListener('keydown', e => {
+  const mod = e.ctrlKey || e.metaKey;
+  if(e.key === 'PrintScreen'){ kosongkanClipboard(); document.body.classList.add('kabur'); setTimeout(() => document.body.classList.remove('kabur'), 1500); }
+  if(e.key === 'F12' || (mod && e.shiftKey && 'ijc'.includes(e.key.toLowerCase()))) { e.preventDefault(); }
+  if(mod && 'cxasupi'.includes(e.key.toLowerCase())) e.preventDefault();
+}, true);
+window.addEventListener('blur', () => { document.body.classList.add('kabur'); keluar(); });
+window.addEventListener('focus', () => { document.body.classList.remove('kabur'); kembali(); });
+document.addEventListener('visibilitychange', () => {
+  document.body.classList.toggle('kabur', document.visibilityState !== 'visible');
+  if(document.visibilityState === 'hidden') keluar(); else kembali();
+});
+window.addEventListener('beforeunload', e => {
+  if(aktif){ e.preventDefault(); e.returnValue = ''; }
+});
+
+/* Keluar dari tab: jawaban direset, lalu muncul peringatan saat kembali */
+function keluar(){
+  if(!aktif) return;
+  aktif = false;
+  pilih = DATA.map(() => -1);
+  cur = 0;
+  pendingReset = true;
+  $('kuis').classList.add('hidden');
+  $('hasil').classList.add('hidden');
+  $('mulai').classList.remove('hidden');
+}
+function kembali(){
+  if(!pendingReset || document.querySelector('.modal')) return;
+  pendingReset = false;
+  const w = document.createElement('div');
+  w.className = 'modal';
+  w.innerHTML = '<div class="sheet"><h3>reset ya</h3><p>Kamu meninggalkan halaman kuis, jadi semua jawabanmu sudah direset.</p><img class="gif" src="peringatan-reset.gif" alt="Peringatan reset" style="margin:0 auto 18px;width:320px;max-width:90%;display:block;border-radius:16px;border:1px solid var(--line)"><button class="btn wide" id="okReset">Oke</button></div>';
+  document.body.appendChild(w);
+  w.querySelector('#okReset').onclick = () => w.remove();
+}
+
+document.addEventListener('keydown', e => {
+  if($('kuis').classList.contains('hidden') || document.querySelector('.modal,.lb')) return;
+  if(e.key === 'ArrowRight') pindah(1);
+  else if(e.key === 'ArrowLeft') pindah(-1);
+  else {
+    const i = 'abcde'.indexOf(e.key.toLowerCase());
+    const j = '12345'.indexOf(e.key);
+    const pil = i >= 0 ? i : j;
+    if(pil >= 0){ pilih[urutan[cur]] = pil; tampil(cur); }
+  }
+});
+</script>
+</body>
+</html>
